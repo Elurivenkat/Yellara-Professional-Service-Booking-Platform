@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Verify OTP - Yellara{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-warning text-dark text-center">
+                <h3>Enter OTP</h3>
+                <p>Check your terminal/console for the 6-digit OTP</p>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">6-Digit OTP</label>
+                        <input type="text" name="otp" class="form-control text-center" maxlength="6" required>
+                    </div>
+                    <button type="submit" class="btn btn-warning w-100">Verify OTP</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

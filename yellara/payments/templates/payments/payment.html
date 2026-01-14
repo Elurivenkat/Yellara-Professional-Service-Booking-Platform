@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Pay for {{ booking.service.profession }}</h2>
+
+<p>Amount: ₹{{ booking.service.price }}</p>
+
+<form action="/payments/success/" method="POST">
+    {% csrf_token %}
+    <script src="https://checkout.razorpay.com/v1/checkout.js"
+            data-key="{{ settings.RAZORPAY_KEY_ID }}"
+            data-amount="{{ booking.service.price * 100 }}"
+            data-currency="INR"
+            data-order_id="{{ booking.order_id }}"
+            data-buttontext="Pay with Razorpay"
+            data-name="Yellara"
+            data-description="Payment for {{ booking.service.profession }}"
+            data-prefill.name="{{ user.username }}"
+            data-prefill.email="{{ user.email }}"
+            data-theme.color="#F37254"></script>
+    <input type="hidden" name="booking_id" value="{{ booking.id }}">
+</form>
+{% endblock %}

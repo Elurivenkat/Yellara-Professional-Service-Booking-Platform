@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Yellara{% endblock %}
+
+{% block content %}
+<h2 class="text-center mb-4">Welcome back, <strong>{{ user.username }}</strong>! 👋</h2>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5>My Profile</h5>
+                <p>Email: {{ user.email }}</p>
+                <p>Phone: {{ request.session.phone|default:"Not set" }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5>Bookings</h5>
+                <p>You have <strong>{{ bookings.count }}</strong> bookings</p>
+                <a href="{% url 'my_bookings' %}" class="btn btn-light">View All</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5>Services</h5>
+                <p>Browse and book professionals</p>
+                <a href="/" class="btn btn-light">Browse Services</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

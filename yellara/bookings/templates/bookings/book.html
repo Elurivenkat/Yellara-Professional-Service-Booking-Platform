@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Confirm Booking{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h3>Confirm Your Booking</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Service:</strong> {{ service.profession }}</p>
+                    <p><strong>Price:</strong> ₹{{ service.price }}</p>
+                    <p><strong>Professional:</strong> {{ service.professional.username|default:"Yellara Team" }}</p>
+                    
+                    <form method="POST">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-success w-100">Confirm Booking</button>
+                    </form>
+                    
+                    <a href="/" class="btn btn-secondary w-100 mt-2">Cancel</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
